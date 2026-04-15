@@ -27,3 +27,15 @@
     When I send a POST request to add the pet
     Then the response status should be 200
     And I should be able to retrieve the pet by its ID
+
+ Scenario Outline: Add pets with different statuses
+    Given I have a valid pet with name "<name>" and status "<status>"
+    When I send a POST request to add the pet
+    Then the response status should be 200
+    And the response should contain the pet with name "<name>"
+
+    Examples:
+      | name   | status    |
+      | Doggo  | available |
+      | Kitty  | pending   |
+      | Parrot | sold      |git a

@@ -25,3 +25,15 @@
     Given I have an invalid pet ID "abc"
     When I send a GET request with invalid ID
     Then the response status should be 400
+
+Scenario Outline: Get pets with different statuses after creation
+    Given a pet with name "<name>" and status "<status>" exists in the store
+    When I send a GET request for that pet by ID
+    Then the response status should be 200
+    And the retrieved pet status should match "<status>"
+
+    Examples:
+      | name    | status    |
+      | Doggo   | available |
+      | Kitty   | pending   |
+      | Parrot  | sold      |

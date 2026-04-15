@@ -23,3 +23,15 @@
     Given I have an invalid pet ID "abc"
     When I send a DELETE request with invalid ID
     Then the response status should be 400
+
+Scenario Outline: Delete pets with different statuses
+    Given a pet with name "<name>" and status "<status>" exists in the store
+    When I send a DELETE request for that pet by ID
+    Then the response status should be 200
+    And sending a GET request for that pet should return 404
+
+    Examples:
+      | name   | status    |
+      | Doggo  | available |
+      | Kitty  | pending   |
+      | Parrot | sold      |

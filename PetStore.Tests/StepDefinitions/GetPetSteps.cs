@@ -1,4 +1,5 @@
 ﻿using FluentAssertions;
+using PetStore.Tests.Support;
 using Reqnroll;
 using System.Net;
 using TestFramework.PetStore.Actions;
@@ -83,12 +84,7 @@ namespace PetStore.Tests.StepDefinitions
             if (response.IsSuccessStatusCode)
             {
                 var content = await response.Content.ReadAsStringAsync();
-                var pet = System.Text.Json.JsonSerializer.Deserialize<Pet>(content,
-                    new System.Text.Json.JsonSerializerOptions
-                    {
-                        PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase
-                    });
-                _scenarioContext["RetrievedPet"] = pet;
+                _scenarioContext["RetrievedPet"] = JsonHelper.DeserializePet(content);
             }
         }
 
